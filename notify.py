@@ -22,6 +22,7 @@ Voir les instructions dans le fichier pour créer un bot.
 
 import json
 import os
+import sys
 import urllib.request
 from datetime import date
 
@@ -185,12 +186,15 @@ def send_telegram(bot_token, chat_id, message):
             return json.loads(resp.read().decode("utf-8"))
 
 
-def send_notification_if_due():
+def send_notification_if_due(force=False):
     """Called by serve.py at startup and by the scheduled task."""
     if not os.path.exists(CONFIG_FILE):
         return
 
     config = load_json(CONFIG_FILE)
+    if config.get("paused") and not force:
+        print("[Telegram] Notifications en pause (\"paused\": true dans telegram_config.json).")
+        return
     bot_token = config.get("bot_token")
     chat_id = config.get("chat_id")
     if not bot_token or not chat_id:
@@ -251,7 +255,7 @@ if __name__ == "__main__":
         print("telegram_config.json introuvable.")
         print("Consultez les instructions en haut de ce fichier pour configurer le bot.")
     else:
-        send_notification_if_due()
+        send_notification_if_due(force="--force" in sys.argv)
         total, _, _, _ = get_due_questions()
         if total == 0:
             print("Aucune question a reviser aujourd'hui. Pas de notification envoyee.")
