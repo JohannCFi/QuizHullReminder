@@ -543,8 +543,8 @@
   {
     "id": "4.15",
     "chapitre": "Les Marchés de Taux d'Intérêt",
-    "question": "En utilisant les taux de l'exercice 4.14, évaluez un FRA qui conduit son détenteur à obtenir un taux de 4,5 % pour trois mois dans un an sur un principal de 1 million d'euros. Le taux forward SOFR est de 5 % en composition trimestrielle.",
-    "reponse": "La valeur du FRA (voir section 4.9) est :\n\\[1\\,000\\,000 \\times 0{,}25 \\times (0{,}045 - 0{,}040) \\, e^{-0{,}036 \\times 1{,}25} = -1\\,195\\]\nsoit \\(-1\\,195\\) €."
+    "question": "On rappelle les données de l'exercice 4.14. La courbe zéro-coupon (en composition continue) est :<br><table><thead><tr><th>Maturité (mois)</th><th>Taux (% par an)</th></tr></thead><tbody><tr><td>3</td><td>3,0</td></tr><tr><td>6</td><td>3,2</td></tr><tr><td>9</td><td>3,4</td></tr><tr><td>12</td><td>3,5</td></tr><tr><td>15</td><td>3,6</td></tr><tr><td>18</td><td>3,7</td></tr></tbody></table>Les taux forward calculés à l'exercice 4.14 pour les trimestres successifs sont :<ul><li>trimestre 2 : 3,4 %</li><li>trimestre 3 : 3,8 %</li><li>trimestre 4 : 3,8 %</li><li>trimestre 5 : 4,0 %</li><li>trimestre 6 : 4,2 %</li></ul>Évaluez un FRA qui conduit son détenteur à obtenir un taux de 4,5 % pour trois mois dans un an sur un principal de 1 million d'euros. Le taux forward SOFR est de 5 % en composition trimestrielle.",
+    "reponse": "La valeur du FRA (voir section 4.9) est :\n\\[1\\,000\\,000 \\times 0{,}25 \\times (0{,}045 - 0{,}040) \\, e^{-0{,}036 \\times 1{,}25} = 1\\,195\\]\nsoit \\(1\\,195\\) €."
   },
   {
     "id": "4.16",
